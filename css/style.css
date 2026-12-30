@@ -187,17 +187,41 @@ p  { color: var(--gray-600); line-height:1.75; margin-bottom:.5rem; }
 .nav-brand {
   display: flex;
   align-items: center;
-  gap: .6rem;
+  gap: 1rem;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.4rem;
   font-weight: 700;
   color: var(--navy);
+  text-decoration: none;
+  transition: var(--transition);
 }
-.nav-brand .brand-icon {
-  width: 42px; height: 42px;
-  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
-  border-radius: 12px;
-  display: flex; align-items:center; justify-content:center;
+.nav-brand:hover {
+  color: var(--teal);
+  transform: translateY(-1px);
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.brand-logo:hover {
+  transform: scale(1.05);
+}
+.brand-logo img {
+  display: block;
+  height: 100px;
+  width: auto;
+  object-fit: contain;
+  transition: var(--transition);
+}
+.brand-logo:hover img {
+  filter: brightness(1.1);
+}
+.brand-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .nav-brand .brand-icon i {
   font-size: 1.2rem;
@@ -757,9 +781,33 @@ section { padding: 100px 0; }
 }
 .footer-brand-wrap { margin-bottom:1.5rem; }
 .footer-brand {
-  display:flex; align-items:center; gap:.6rem;
+  display:flex; align-items:center; gap:1rem;
   font-family:var(--font-display); font-size:1.5rem;
   font-weight:700; color:var(--white); margin-bottom:.25rem;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.footer-logo:hover {
+  transform: scale(1.05);
+}
+.footer-logo img {
+  display: block;
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  transition: var(--transition);
+}
+.footer-logo:hover img {
+  filter: brightness(1.1);
+}
+.footer-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .footer-brand .brand-icon {
   width:38px; height:38px;
@@ -1177,6 +1225,636 @@ section { padding: 100px 0; }
 }
 .back-to-top.show { opacity:1; visibility:visible; }
 .back-to-top:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(0,151,167,.4); }
+
+/* ========================
+   FLOATING ACTION BUTTONS
+======================== */
+.floating-buttons {
+  position: fixed;
+  bottom: 30px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.floating-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: white;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.floating-btn i {
+  transition: transform 0.3s ease;
+}
+
+.floating-btn:hover i {
+  transform: scale(1.1);
+}
+
+.call-btn {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+}
+
+.call-btn:hover {
+  background: linear-gradient(135deg, #128c7e, #075e54);
+}
+
+.whatsapp-btn {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+}
+
+.whatsapp-btn:hover {
+  background: linear-gradient(135deg, #128c7e, #075e54);
+}
+
+.tooltip {
+  position: absolute;
+  right: 70px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #333;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: #333;
+}
+
+.floating-btn:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  right: 75px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .floating-buttons {
+    bottom: 20px;
+    right: 15px;
+  }
+  
+  .floating-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  
+  .tooltip {
+    display: none;
+  }
+}
+
+/* ========================
+   EQUIPMENT SERVICES SECTION
+======================== */
+.equip-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, #f8fafb 0%, #f1f5f9 100%);
+}
+
+.equip-section .section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.equip-section .section-label {
+  background: var(--teal);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.equip-section h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.equip-section .section-header p {
+  font-size: 1.1rem;
+  color: var(--gray);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.equip-category {
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.equip-category:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+.equip-category-header {
+  background: linear-gradient(135deg, var(--teal), #0fa9b3);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.equip-category-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-20px, -20px) rotate(180deg); }
+}
+
+.equip-category-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.equip-category-header p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  line-height: 1.5;
+}
+
+.equip-items {
+  padding: 2rem;
+}
+
+.equip-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+  background: #f8fafb;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.equip-item:hover {
+  background: #e8f4f8;
+  border-left-color: var(--teal);
+  transform: translateX(5px);
+}
+
+.equip-item-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--teal);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.1rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.equip-item-text {
+  flex-grow: 1;
+}
+
+.equip-item-text h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin: 0 0 0.2rem;
+}
+
+.equip-item-text p {
+  font-size: 0.85rem;
+  color: var(--gray);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.equip-category .btn-whatsapp-enquire {
+  margin: 0 2rem 2rem;
+  width: calc(100% - 4rem);
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+}
+
+.equip-category .btn-whatsapp-enquire:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+  background: linear-gradient(135deg, #128c7e, #075e54);
+}
+
+/* Special Home Delivery Section */
+.home-delivery-section {
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  margin-top: 60px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-delivery-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--teal), #25d366, var(--teal));
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.home-delivery-section h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 1rem;
+}
+
+.home-delivery-section p {
+  font-size: 1.1rem;
+  color: var(--gray);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.delivery-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.delivery-feature {
+  text-align: center;
+  padding: 1.5rem;
+  background: #f8fafb;
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.delivery-feature:hover {
+  background: #e8f4f8;
+  transform: translateY(-5px);
+}
+
+.delivery-feature i {
+  font-size: 2rem;
+  color: var(--teal);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.delivery-feature h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 0.5rem;
+}
+
+.delivery-feature p {
+  font-size: 0.9rem;
+  color: var(--gray);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .equip-section {
+    padding: 60px 0;
+  }
+  
+  .equip-section h2 {
+    font-size: 2rem;
+  }
+  
+  .equip-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .equip-category-header {
+    padding: 1.5rem;
+  }
+  
+  .equip-category-header h3 {
+    font-size: 1.3rem;
+  }
+  
+  .equip-items {
+    padding: 1.5rem;
+  }
+  
+  .equip-item {
+    padding: 0.8rem;
+  }
+  
+  .equip-item-icon {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+  
+  .home-delivery-section {
+    padding: 2rem;
+  }
+  
+  .delivery-features {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ========================
+   SERVICE CARD ALIGNMENT
+======================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  padding: 0;
+  transition: all 0.3s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+.service-img {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+
+.service-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-img img {
+  transform: scale(1.05);
+}
+
+.service-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 50px;
+  height: 50px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--teal);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.service-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin: 1.5rem 1.5rem 1rem;
+  line-height: 1.3;
+}
+
+.service-card p {
+  color: var(--gray);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 1.5rem 1.5rem;
+  flex-grow: 1;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0 1.5rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.service-link:hover {
+  color: var(--dark);
+  transform: translateX(5px);
+}
+
+.service-link i {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.service-link:hover i {
+  transform: translateX(3px);
+}
+
+/* Button alignment in service cards */
+.service-card .btn-whatsapp-enquire {
+  margin: 0 1.5rem 1.5rem;
+  width: calc(100% - 3rem);
+  justify-self: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 1rem;
+  }
+  
+  .service-card h3 {
+    font-size: 1.2rem;
+    margin: 1.2rem 1.2rem 0.8rem;
+  }
+  
+  .service-card p {
+    font-size: 0.9rem;
+    margin: 0 1.2rem 1.2rem;
+  }
+  
+  .service-link {
+    margin: 0 1.2rem 1.2rem;
+  }
+  
+  .service-card .btn-whatsapp-enquire {
+    margin: 0 1.2rem 1.2rem;
+    width: calc(100% - 2.4rem);
+  }
+}
+
+/* ========================
+   ENQUIRE NOW BUTTONS
+======================== */
+.service-card .btn-whatsapp-enquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  margin-top: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card .btn-whatsapp-enquire::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.service-card .btn-whatsapp-enquire:hover::before {
+  left: 100%;
+}
+
+.service-card .btn-whatsapp-enquire:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+  background: linear-gradient(135deg, #128c7e, #075e54);
+}
+
+.service-card .btn-whatsapp-enquire i {
+  font-size: 1.1rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.service-card .btn-whatsapp-enquire:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .service-card .btn-whatsapp-enquire {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    margin-top: 12px;
+  }
+  
+  .service-card .btn-whatsapp-enquire i {
+    font-size: 1rem;
+  }
+}
 
 /* ========================
    ANIMATIONS

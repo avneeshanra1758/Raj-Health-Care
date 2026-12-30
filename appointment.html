@@ -13,13 +13,18 @@
 <body>
 <nav class="navbar" id="navbar">
   <div class="container">
-    <a href="index.html" class="nav-brand"><div class="brand-icon"><i class="fas fa-heartbeat"></i></div>RAJ Health Care</a>
+    <a href="index.html" class="nav-brand">
+      <div class="brand-logo">
+        <img src="image/logo  Raj Health Care.png" alt="RAJ Health Care Logo" style="height: 100px; width:auto;object-fit:contain;">
+      </div>
+      <div class="brand-text">
+      </div>
+    </a>
     <div class="nav-menu" id="navMenu">
       <a href="index.html" class="nav-link">Home</a>
       <a href="about.html" class="nav-link">About Us</a>
       <a href="services.html" class="nav-link">Services</a>
-      <a href="doctors.html" class="nav-link">Doctors</a>
-      <a href="appointment.html" class="nav-link active">Appointment</a>
+      <a href="appointment.html" class="nav-link active">Book Service</a>
       <a href="contact.html" class="nav-link">Contact</a>
     </div>
     <a href="appointment.html" class="btn btn-primary nav-cta"><i class="fas fa-calendar-check"></i> Book Now</a>
@@ -164,7 +169,9 @@
             <div class="info-item-icon"><i class="fas fa-phone-alt"></i></div>
             <div class="info-item-text">
               <h4>Service Helpline</h4>
-              <p><a href="tel:+919876543210" style="color:var(--teal)">+91 98765 43210</a></p>
+              <p><a href="tel:+918826315175" style="color:var(--teal)">+91 88263 15175</a></p>
+              <p><a href="tel:+918700191143" style="color:var(--teal)">+91 87001 91143</a></p>
+              <p><a href="tel:+919625906661" style="color:var(--teal)">+91 96259 06661</a></p>
             </div>
           </div>
           <div class="info-item">
@@ -172,6 +179,13 @@
             <div class="info-item-text">
               <h4>Email Us</h4>
               <p><a href="mailto:RAJ Health Care@gmail.com" style="color:var(--teal)">RAJ Health Care@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="info-item-text">
+              <h4>Our Address</h4>
+              <p>Noida Sector 121, Gadhi Gali Number 9<br>Near Pragati School, Noida (U.P)</p>
             </div>
           </div>
           <div class="info-item">
@@ -186,7 +200,7 @@
         <div class="info-card emergency-card-small">
           <h3><i class="fas fa-phone-alt" style="margin-right:.5rem"></i> Emergency Support</h3>
           <p>For urgent equipment needs or emergency staffing, call our 24/7 helpline:</p>
-          <div class="emg-num"><i class="fas fa-phone-alt"></i> +91 98765 43211</div>
+          <div class="emg-num"><i class="fas fa-phone-alt"></i> +91 88263 15175</div>
         </div>
       </div>
 
@@ -233,8 +247,11 @@
       <div>
         <div class="footer-brand-wrap">
           <div class="footer-brand">
-            <div class="brand-icon"><i class="fas fa-heartbeat"></i></div>
-            RAJ Health Care
+            <div class="footer-logo">
+              <img src="image/logo  Raj Health Care.png" alt="RAJ Health Care Logo" style="height: 100px;width:auto;object-fit:contain;">
+            </div>
+            <div class="footer-brand-text">
+            </div>
           </div>
           <div class="footer-tagline">We deliver care from our hearts to you</div>
         </div>
@@ -252,7 +269,6 @@
         <ul>
           <li><a href="about.html">About Us</a></li>
           <li><a href="services.html">Our Services</a></li>
-          <li><a href="doctors.html">Our Doctors</a></li>
           <li><a href="appointment.html">Book Appointment</a></li>
           <li><a href="contact.html">Contact Us</a></li>
         </ul>
@@ -272,11 +288,11 @@
         <h4>Contact Info</h4>
         <div class="footer-contact-item">
           <i class="fas fa-map-marker-alt"></i>
-          <span>Gijor, Sector 53, Near C.N.G Petrol Pump<br>Noida (U.P), India</span>
+          <span>Noida Sector 121, Gadhi Gali Number 9<br>Noida (U.P), India</span>
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-phone-alt"></i>
-          <span><a href="tel:+919876543210">+91 98765 43210</a><br><a href="tel:+919876543211">+91 98765 43211 (24/7)</a></span>
+          <span><a href="tel:+918826315175">+91 88263 15175</a><br><a href="tel:+918700191143">+91 87001 91143</a><br><a href="tel:+919625906661">+91 96259 06661</a></span>
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-envelope"></i>
@@ -291,13 +307,33 @@
     <div class="footer-bottom">
       <span>&copy; 2024 RAJ Health Care. All rights reserved.</span>
       <div class="footer-bottom-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="https://anrasolutions.com/" target="_blank" rel="noopener">Website Design & Developed by Anra Solutions Pvt. Ltd.</a></li>
+        </ul>
         <a href="#">Sitemap</a>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- ========== FLOATING ACTION BUTTONS ========== -->
+<div class="floating-buttons">
+  <a href="tel:+918700191143" class="floating-btn call-btn" aria-label="Call Us">
+    <i class="fas fa-phone"></i>
+    <span class="tooltip">Call Now</span>
+  </a>
+  <a href="https://wa.me/918700191143" class="floating-btn whatsapp-btn" target="_blank" rel="noopener" aria-label="WhatsApp Us">
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip">WhatsApp</span>
+  </a>
+</div>
+
+<!-- ========== BACK TO TOP ========== -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</a>
 
 <script src="js/script.js"></script>
 </body>
